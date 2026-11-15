@@ -8,6 +8,7 @@
           name = osConfig.networking.hostName;
           email = "meronbssn@gmail.com";
         };
+        rebase.stat = true;
         alias = {
           f = "fetch";
           fp = "fetch --prune";
