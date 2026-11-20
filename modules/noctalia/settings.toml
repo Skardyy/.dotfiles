@@ -147,7 +147,7 @@ show_label = true
 
 [widget.clock]
 color = "primary"
-format = "{:%A %H:%M}"
+format = "%a %b %d  %-I:%M %p"
 
     [widget.clock.actions]
     left = "panel-toggle control-center"
