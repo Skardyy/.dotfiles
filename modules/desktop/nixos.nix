@@ -1,18 +1,50 @@
 { pkgs, user, mod, ... }: {
-  programs.dconf.enable = true;
-  services.flatpak.enable = true;
-
-  services.gnome.gnome-keyring.enable = true;
+  # session
+  services.displayManager.ly = {
+    enable = true;
+  };
   services.accounts-daemon.enable = true;
-
-  security.pam.services.login.enableGnomeKeyring = true;
-
+  programs.dconf.enable = true;
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
   };
 
+  # keyring
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.login.enableGnomeKeyring = true;
+
+  # storage and file access
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
+
+  # nuvio mostly, I hate flatpak
+  services.flatpak.enable = true;
+
+  # pipeWire
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    wireplumber.enable = true;
+  };
+  security.rtkit.enable = true;
+
+  # bluetooth
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+    settings = {
+      General = {
+        Experimental = true;
+      };
+    };
+  };
+  services.blueman.enable = true;
+
   home-manager.users.${user} = { config, ... }: {
+    # random shit I use in other modules and take as granted
     home.packages = with pkgs; [
       nautilus
       hyprpicker
@@ -25,6 +57,7 @@
       nwg-displays
     ];
 
+    # GTK, icons and cursor
     gtk = {
       enable = true;
       theme = {
@@ -42,7 +75,6 @@
       };
     };
     home.sessionVariables.QS_ICON_THEME = "Papirus-Dark";
-
     dconf.settings = {
       "org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
@@ -50,6 +82,7 @@
       };
     };
 
+    # screenshot script
     home.file.".local/bin/screenshot".source =
       config.lib.file.mkOutOfStoreSymlink "${mod}/desktop/screenshot.sh";
   };

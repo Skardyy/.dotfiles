@@ -15,8 +15,6 @@ in
     ../../modules/niri/nixos.nix
     ../../modules/mangowm/nixos.nix
     ../../modules/noctalia/nixos.nix
-    ../../modules/pipewire/nixos.nix
-    ../../modules/bluetooth/nixos.nix
     ../../modules/desktop/nixos.nix
     ../../modules/gaming/nixos.nix
     ../../modules/virt/nixos.nix
@@ -35,11 +33,6 @@ in
     programs.home-manager.enable = true;
   };
 
-  services.displayManager.ly = {
-    enable = true;
-  };
-  services.udisks2.enable = true;
-  services.gvfs.enable = true;
   services.automatic-timezoned.enable = true;
 
   fileSystems."/boot".options = [ "fmask=0077" "dmask=0077" "nofail" "x-systemd.device-timeout=5s" ];
