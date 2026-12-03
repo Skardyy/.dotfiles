@@ -48,31 +48,6 @@ in
   networking.hostName = "darwin-meron";
   security.pam.services.sudo_local.touchIdAuth = true;
 
-  system.defaults = {
-    dock = {
-      autohide = true;
-      mru-spaces = false;
-    };
-    finder = {
-      CreateDesktop = false;
-    };
-    NSGlobalDomain = {
-      AppleInterfaceStyle = "Dark";
-      InitialKeyRepeat = 15;
-      KeyRepeat = 2;
-      "com.apple.swipescrolldirection" = false;
-      AppleSpacesSwitchOnActivate = false;
-    };
-    spaces.spans-displays = false;
-    CustomUserPreferences = {
-      "com.apple.desktopservices" = {
-        DSDontWriteNetworkStores = true;
-        DSDontWriteUSBStores = true;
-      };
-    };
-  };
-  system.stateVersion = 6;
-
   users.users.${user} = {
     home = "/Users/${user}";
   };
@@ -91,4 +66,6 @@ in
 
     programs.home-manager.enable = true;
   };
+
+  system.stateVersion = 6;
 }
