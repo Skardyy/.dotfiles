@@ -1,11 +1,11 @@
 { lib, pkgs, user, ... }:
 let
-  commitMono = pkgs.stdenvNoCC.mkDerivation {
-    pname = "commit-mono-skardyy";
+  mkFont = pname: file: hash: pkgs.stdenvNoCC.mkDerivation {
+    inherit pname;
     version = "0.1.0";
     src = pkgs.fetchzip {
-      url = "https://github.com/Skardyy/fonts/releases/download/v0.1.0/CommitMonoMn.tar.gz";
-      hash = "sha256-QYI5CFIZCEWCv95ytjJOvRnEa8Kghv10PfSbSSOmKUw=";
+      url = "https://github.com/Skardyy/fonts/releases/download/v0.1.0/${file}.tar.gz";
+      inherit hash;
       stripRoot = false;
     };
     dontBuild = true;
@@ -16,37 +16,14 @@ let
     '';
   };
 
-  caskaydiaCove = pkgs.stdenvNoCC.mkDerivation {
-    pname = "caskaydia-cove-mn-skardyy";
-    version = "0.1.0";
-    src = pkgs.fetchzip {
-      url = "https://github.com/Skardyy/fonts/releases/download/v0.1.0/CaskaydiaCoveMn.tar.gz";
-      hash = "sha256-S5q8IaE5BrwGwpI/8PIws72QqwHEzYGQYxjkmhycAPI=";
-      stripRoot = false;
-    };
-    dontBuild = true;
-    installPhase = ''
-      mkdir -p $out/share/fonts/truetype
-      find . -type f \( -name "*.ttf" -o -name "*.otf" \) \
-        -exec cp {} $out/share/fonts/truetype/ \;
-    '';
-  };
+  commitMono = mkFont "commit-mono-skardyy" "CommitMonoMn"
+    "sha256-QYI5CFIZCEWCv95ytjJOvRnEa8Kghv10PfSbSSOmKUw=";
 
-  zedMono = pkgs.stdenvNoCC.mkDerivation {
-    pname = "zed-mono-skardyy";
-    version = "0.1.0";
-    src = pkgs.fetchzip {
-      url = "https://github.com/Skardyy/fonts/releases/download/v0.1.0/ZedMonoMn.tar.gz";
-      hash = "sha256-oTx+qk3O3ioA6g9aLLaA/YypXkmp79j146VXRDcD3p0=";
-      stripRoot = false;
-    };
-    dontBuild = true;
-    installPhase = ''
-      mkdir -p $out/share/fonts/truetype
-      find . -type f \( -name "*.ttf" -o -name "*.otf" \) \
-        -exec cp {} $out/share/fonts/truetype/ \;
-    '';
-  };
+  caskaydiaCove = mkFont "caskaydia-cove-mn-skardyy" "CaskaydiaCoveMn"
+    "sha256-S5q8IaE5BrwGwpI/8PIws72QqwHEzYGQYxjkmhycAPI=";
+
+  zedMono = mkFont "zed-mono-skardyy" "ZedMonoMn"
+    "sha256-oTx+qk3O3ioA6g9aLLaA/YypXkmp79j146VXRDcD3p0=";
 
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 
