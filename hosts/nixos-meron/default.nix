@@ -26,14 +26,6 @@ in
     ../../modules/neovim
     ../../modules/zen
   ];
-  home-manager.users.${user} = {
-    home.username = user;
-    home.homeDirectory = "/home/${user}";
-    home.stateVersion = "26.05";
-    programs.home-manager.enable = true;
-  };
-
-  services.automatic-timezoned.enable = true;
 
   fileSystems."/boot".options = [ "fmask=0077" "dmask=0077" "nofail" "x-systemd.device-timeout=5s" ];
   boot.loader.systemd-boot.enable = true;
@@ -45,15 +37,20 @@ in
   };
 
   systemd.services.NetworkManager-wait-online.enable = false;
-
-  networking.hostName = "nixos-meron";
   networking.networkmanager.enable = true;
-
+  services.automatic-timezoned.enable = true;
   location.provider = "geoclue2";
 
+  networking.hostName = "nixos-meron";
   users.users.${user} = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "video" "audio" ];
+  };
+  home-manager.users.${user} = {
+    home.username = user;
+    home.homeDirectory = "/home/${user}";
+    home.stateVersion = "26.05";
+    programs.home-manager.enable = true;
   };
 
   programs.nix-ld = {

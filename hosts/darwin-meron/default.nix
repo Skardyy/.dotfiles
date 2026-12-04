@@ -29,7 +29,6 @@ in
   ];
 
   nix.settings.extra-platforms = [ "aarch64-linux" ];
-
   nix-homebrew = {
     enable = true;
     user = user;
@@ -43,11 +42,10 @@ in
       upgrade = false;
     };
   };
+  security.pam.services.sudo_local.touchIdAuth = true;
 
   system.primaryUser = user;
   networking.hostName = "darwin-meron";
-  security.pam.services.sudo_local.touchIdAuth = true;
-
   users.users.${user} = {
     home = "/Users/${user}";
   };
