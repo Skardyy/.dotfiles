@@ -38,6 +38,8 @@ return {
         preset = "none",
         ["<C-J>"] = { "select_next", "show", "fallback" },
         ["<C-K>"] = { "select_prev", "show", "fallback" },
+        ["<Down>"] = { "select_next", "fallback" },
+        ["<Up>"] = { "select_prev", "fallback" },
         ["<C-Space>"] = { "show", "fallback" },
         ["<CR>"] = { "accept", "fallback" },
       },
