@@ -3,4 +3,7 @@
 
   virtualisation.docker.enable = true;
   users.users.${user}.extraGroups = [ "docker" ];
+
+  # for iloader
+  services.usbmuxd.enable = true;
 }

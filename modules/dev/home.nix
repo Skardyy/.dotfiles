@@ -40,6 +40,9 @@
     # media
     ffmpeg
     mpv
+
+    # bcuz i have iphone..
+    iloader
   ] ++ pkgs.lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
     gcc
   ];
