@@ -27,11 +27,16 @@ if status is-interactive
     alias ls="eza --icons --group-directories-first"
     alias ll="eza --icons --group-directories-first -lh --git"
     alias la="eza --icons --group-directories-first -lah --git"
+    alias st='strace -fcw'
     switch (uname)
         case Darwin
             alias scb='pbcopy'
         case Linux
             alias scb='wl-copy'
+    end
+
+    function bench
+        hyperfine --warmup 5 -N "$argv"
     end
 
     function nr
@@ -70,28 +75,9 @@ if status is-interactive
 
         switch (uname)
             case Darwin
-                open -a "Marta" "$target_path"
+                open -a Marta "$target_path"
             case Linux
                 niri msg action spawn -- nautilus "$target_path"
         end
-    end
-
-    function free-space --description "Sweep stale cargo target/ artifacts and prune unused Docker images/volumes"
-        set -l work_root ~/Desktop
-        set -l sweep_days 14
-
-        echo "== cargo sweep (artifacts untouched $sweep_days+ days, under $work_root) =="
-        if type -q cargo-sweep
-            cargo sweep --time $sweep_days -r $work_root
-        else
-            echo "cargo-sweep not found (cargo install cargo-sweep)"
-        end
-
-        echo "== docker prune (dangling images, unused volumes) =="
-        docker image prune -f
-        docker volume prune -f
-
-        echo "== disk free =="
-        df -H / | tail -1
     end
 end
