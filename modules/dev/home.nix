@@ -33,6 +33,7 @@
     pandoc
     tectonic
     ncdu
+    hyperfine
 
     # virt
     devpod
