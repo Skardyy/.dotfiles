@@ -36,7 +36,23 @@ if status is-interactive
     end
 
     function bench
-        hyperfine --warmup 5 -N "$argv"
+        argparse -s 'c/cores=' -- $argv
+        or return
+
+        set -l pin
+        if test (uname) = Linux
+            set -l cores 10
+            set -q _flag_cores; and set cores $_flag_cores
+
+            if not string match -qr '^[1-9][0-9]*$' -- $cores
+                echo "bench: --cores must be a positive integer" >&2
+                return 1
+            end
+
+            set pin taskset -c 0-(math $cores - 1)
+        end
+
+        $pin hyperfine --warmup 5 -N "$argv"
     end
 
     function nr
