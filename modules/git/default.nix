@@ -10,6 +10,7 @@
         };
         rebase.stat = true;
         alias = {
+          patch = "diff --no-ext-diff --no-color HEAD";
           f = "fetch";
           fp = "fetch --prune";
           fpa = "fetch --all --prune --prune-tags";
