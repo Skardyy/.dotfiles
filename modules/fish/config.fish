@@ -52,7 +52,11 @@ if status is-interactive
             set pin taskset -c 0-(math $cores - 1)
         end
 
-        $pin hyperfine --warmup 5 -N "$argv"
+        if set -q pin[1]
+            $pin hyperfine --warmup 5 -N "$argv"
+        else
+            hyperfine --warmup 5 -N "$argv"
+        end
     end
 
     function nr
