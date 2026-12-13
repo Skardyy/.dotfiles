@@ -6,19 +6,14 @@
     ];
     brews = [
       "gstreamer"
-      "gst-plugins-base"
-      "gst-plugins-good"
-      "gst-plugins-bad"
-      "gst-plugins-ugly"
-      "gst-libav"
       "mediamtx"
       "awscli"
-      "azure-cli"
       "pulumi"
       "hashicorp/tap/terraform"
       "hudochenkov/sshpass/sshpass"
     ];
     casks = [
+      "azure-cli"
       "claude-code"
       "orbstack"
       "wireshark-app"
