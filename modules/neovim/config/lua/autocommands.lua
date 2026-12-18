@@ -75,17 +75,6 @@ vim.api.nvim_create_autocmd({ "FileChangedShellPost" }, {
   end,
 })
 
--- check for changes on some events
-vim.api.nvim_create_autocmd({ "FocusGained", "CursorHold" }, {
-  pattern = "*",
-  group = "auto_read",
-  callback = function()
-    if vim.fn.getcmdwintype() == "" then
-      vim.cmd("checktime")
-    end
-  end,
-})
-
 -- set terminal keymaps
 function _G.set_terminal_keymaps()
   local opts = { noremap = true }
