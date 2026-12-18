@@ -18,10 +18,6 @@
       "rev": "5e9cbc13c5b542813a43217cb2d8d4cd30854899",
       "src": "https://github.com/esmuellert/codediff.nvim"
     },
-    "compile-mode.nvim": {
-      "rev": "c3d4df990c1c2a3add925379eed482df437d065d",
-      "src": "https://github.com/ej-shafran/compile-mode.nvim"
-    },
     "conform.nvim": {
       "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"

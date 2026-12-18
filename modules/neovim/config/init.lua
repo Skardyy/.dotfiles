@@ -22,7 +22,6 @@ require("pack").load_files({
   "plugins.sugar.autopairs",
   "plugins.sugar.closetag",
   "plugins.sugar.colorize",
-  "plugins.sugar.compile-time",
   "plugins.sugar.markdown",
 
   -- git
