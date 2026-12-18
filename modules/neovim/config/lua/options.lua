@@ -31,11 +31,9 @@ vim.opt.fillchars = vim.opt.fillchars + "eob: "
 require("vim._core.ui2").enable {
   msg = {
     targets = "msg",
-    msg = {
-      timeout = 3000,
-    },
   },
 }
+vim.opt.messagesopt:append("timeout:3000")
 
 ---@class LspConfig
 ---@field name string the name of the LSP (e.g., "rust-analyzer")
