@@ -93,6 +93,8 @@ return {
         keymap = {
           ["<C-J>"] = { "select_next" },
           ["<C-K>"] = { "select_prev" },
+          ["<Down>"] = { "select_next", "fallback" },
+          ["<Up>"] = { "select_prev", "fallback" },
         },
         completion = {
           list = {
