@@ -78,6 +78,14 @@ vim.keymap.set('c', '<C-S-v>', '<C-r>+', { noremap = true })
 vim.keymap.set('i', '<C-S-v>', '<C-r>+', { noremap = true })
 vim.keymap.set({ 'n', 'v' }, '<C-S-v>', '"+p', { noremap = true })
 
+-- multi cursor
+vim.keymap.set({ "n", "x" }, "q", "Q", { remap = true, desc = "Add cursor" })
+vim.keymap.set("n", "<leader>q", "q=", { desc = "Toggle multicursor follow mode" })
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+vim.keymap.set("n", "<Esc>", function()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { silent = true, desc = "Clear multicursors" })
+
 ---------------------------------
 -- Visual mode mapping
 ---------------------------------
