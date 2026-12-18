@@ -1,5 +1,6 @@
 return {
   'stevearc/conform.nvim',
+  lazy = true,
   config = function()
     local formatters = {}
     for ft, tools in pairs(vim.g.lang_maps) do
