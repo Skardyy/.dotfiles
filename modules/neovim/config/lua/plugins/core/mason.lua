@@ -1,4 +1,11 @@
 return {
+  -- loads at startup, before the installer below (which needs its registry)
+  {
+    "williamboman/mason.nvim",
+    config = function()
+      require("mason").setup({})
+    end,
+  },
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
     config = function()
@@ -20,10 +27,4 @@ return {
       }
     end
   },
-  {
-    "williamboman/mason.nvim",
-    cmd = "Mason",
-    lazy = true,
-    opts = {},
-  }
 }

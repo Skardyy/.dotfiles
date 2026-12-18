@@ -1,12 +1,14 @@
 return {
   {
     "folke/lazydev.nvim",
-    ft = "lua",
-    opts = {}
+    lazy = true,
+    config = function()
+      require("lazydev").setup({})
+    end,
   },
   {
     "neovim/nvim-lspconfig",
-    event = "VeryLazy",
+    lazy = true,
     config = function()
       local capabilities = require("blink.cmp").get_lsp_capabilities()
       local registry = require("mason-registry")

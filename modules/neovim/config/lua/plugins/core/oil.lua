@@ -2,13 +2,16 @@
 return {
   {
     "refractalize/oil-git-status.nvim",
-    event = "VeryLazy",
-    config = true
+    lazy = true,
+    config = function()
+      require("oil-git-status").setup()
+    end,
   },
   {
     "stevearc/oil.nvim",
-    dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
+      require("pack").load("nvim-tree/nvim-web-devicons")
+
       local permission_hlgroups = {
         ["-"] = "NonText",
         ["r"] = "DiagnosticSignWarn",

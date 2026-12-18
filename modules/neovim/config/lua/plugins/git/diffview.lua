@@ -1,11 +1,11 @@
 return {
   "esmuellert/codediff.nvim",
-  dependencies = { "MunifTanjim/nui.nvim" },
-  cmd = { "CodeDiff", "Diff" },
-  keys = {
-    { "<leader>do", "<cmd>CodeDiff<cr>", desc = "Open Diffview" }
-  },
+  lazy = true,
   config = function()
+    require("pack").load("MunifTanjim/nui.nvim")
+
+    vim.keymap.set("n", "<leader>do", "<cmd>CodeDiff<cr>", { desc = "Open Diffview" })
+
     require("codediff").setup({
       diff = {
         jump_to_first_change = false,

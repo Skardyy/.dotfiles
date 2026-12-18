@@ -2,7 +2,6 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
-    lazy = false,
     config = function()
       local ts = require("nvim-treesitter")
       local installed = {}
@@ -29,7 +28,6 @@ return {
   },
   {
     "nvim-treesitter/nvim-treesitter-textobjects",
-    dependencies = "nvim-treesitter/nvim-treesitter",
     config = function()
       require("nvim-treesitter-textobjects").setup({
         select = {

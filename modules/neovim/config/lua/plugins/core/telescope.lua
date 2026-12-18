@@ -1,22 +1,14 @@
 return {
   {
     "nvim-telescope/telescope.nvim",
-    dependencies = {
-      'nvim-lua/plenary.nvim',
-      "nvim-telescope/telescope-ui-select.nvim",
-      {
-        "nvim-telescope/telescope-fzf-native.nvim",
-        build = "make"
-      },
-      "fdschmidt93/telescope-egrepify.nvim",
-    },
-    event = "VeryLazy",
-    cmd = "Telescope",
-    keys = {
-      { "<leader>g", "<cmd>Telescope egrepify<cr>",   desc = "Live Grep (grouped)" },
-      { "<leader>f", "<cmd>Telescope find_files<cr>", desc = "Find Files" },
-    },
+    lazy = true,
     config = function()
+      local pack = require("pack")
+      pack.load("nvim-lua/plenary.nvim")
+      pack.load("nvim-telescope/telescope-ui-select.nvim")
+      pack.load({ "nvim-telescope/telescope-fzf-native.nvim", build = "make" })
+      pack.load("fdschmidt93/telescope-egrepify.nvim")
+
       local telescope = require("telescope")
 
       telescope.setup({
@@ -42,6 +34,9 @@ return {
       telescope.load_extension("ui-select")
       telescope.load_extension("fzf")
       telescope.load_extension("egrepify")
+
+      vim.keymap.set("n", "<leader>g", "<cmd>Telescope egrepify<cr>", { desc = "Live Grep (grouped)" })
+      vim.keymap.set("n", "<leader>f", "<cmd>Telescope find_files<cr>", { desc = "Find Files" })
 
       vim.api.nvim_create_autocmd("FileType", {
         pattern = "TelescopePrompt",

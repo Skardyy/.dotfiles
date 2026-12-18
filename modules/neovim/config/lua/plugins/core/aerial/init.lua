@@ -1,29 +1,31 @@
 -- plugin for having a treeview of the symbols in the current file
 return {
   "stevearc/aerial.nvim",
-  dependencies = { "nvim-tree/nvim-web-devicons" },
-  opts = {
-    disable_max_lines = 50000,
-    disable_max_size = 10 * 1024 * 1024,
-    layout = {
-      default_direction = "prefer_left",
-      width = 0.2,
-    },
-    filter_kind = {
-      ["_"] = { "Class", "Module", "Constructor", "Enum",
-        "Function", "Interface", "Method", "Struct" },
-      kdl = false,
-    },
-    show_guides = true,
-    open_automatic = true,
-    highlight_on_hover = true,
-    autojump = true,
-    backends = {
-      ["cpp"] = { "lsp", "treesitter" },
-      ["dockerfile"] = { "dockerfile" },
-    },
-  },
-  config = function(_, opts)
+  config = function()
+    require("pack").load("nvim-tree/nvim-web-devicons")
+
+    local opts = {
+      disable_max_lines = 50000,
+      disable_max_size = 10 * 1024 * 1024,
+      layout = {
+        default_direction = "prefer_left",
+        width = 0.2,
+      },
+      filter_kind = {
+        ["_"] = { "Class", "Module", "Constructor", "Enum",
+          "Function", "Interface", "Method", "Struct" },
+        kdl = false,
+      },
+      show_guides = true,
+      open_automatic = true,
+      highlight_on_hover = true,
+      autojump = true,
+      backends = {
+        ["cpp"] = { "lsp", "treesitter" },
+        ["dockerfile"] = { "dockerfile" },
+      },
+    }
+
     local auto_open_enabled = true
 
     opts.open_automatic = function(bufnr)
