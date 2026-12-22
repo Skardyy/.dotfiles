@@ -1,6 +1,5 @@
 return {
   "saghen/blink.cmp",
-  lazy = true,
   version = "*",
   config = function()
     local blink = require("blink.cmp")

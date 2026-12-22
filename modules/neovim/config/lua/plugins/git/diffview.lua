@@ -1,6 +1,5 @@
 return {
   "esmuellert/codediff.nvim",
-  lazy = true,
   config = function()
     require("pack").load("MunifTanjim/nui.nvim")
 
