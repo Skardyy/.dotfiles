@@ -34,6 +34,7 @@
     tectonic
     ncdu
     hyperfine
+    btop
 
     # virt
     devpod
