@@ -1,10 +1,10 @@
-config_version = 16
+config_version = 20
 
 [bar]
 order = [ "Main" ]
 
     [bar.Main]
-    background_opacity = 0.64999998547136784
+    background_opacity = 0.6499999854713678
     center = [ "taskbar" ]
     end = [ "cpu", "network", "bluetooth", "volume", "clock" ]
     margin_edge = 5
@@ -15,7 +15,6 @@ order = [ "Main" ]
     widget_spacing = 12
 
 [control_center]
-circular_avatar = false
 hidden_tabs = [ "monitor", "power", "weather", "calendar", "notifications", "screen-time" ]
 show_avatar_border = false
 sidebar = "full"
@@ -98,6 +97,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-1" ]
         show_weather = true
 
 [shell]
+circular_avatar = false
 font_family = "Noto Sans"
 settings_show_advanced = true
 
